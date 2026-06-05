@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dog Breeds Explorer</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #e8f4f8 0%, #f0e6f6 50%, #fef9e7 100%);
+      background-attachment: fixed;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1a3a4a, #2c3e50, #3a2a45);
+      color: #fff;
+      padding: 1.8rem 2rem;
+      text-align: center;
+      border-bottom: 3px solid #e67e22;
+    }
+
+    header h1 {
+      font-size: 1.8rem;
+      font-weight: 600;
+    }
+
+    header p {
+      color: #d5d8dc;
+      margin-top: 0.3rem;
+      font-size: 0.95rem;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+    }
+
+    .section {
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: 10px;
+      padding: 1.5rem 2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+      border-left: 4px solid #3498db;
+    }
+
+    .section:nth-child(2) {
+      border-left-color: #e67e22;
+    }
+
+    .section:nth-child(3) {
+      border-left-color: #27ae60;
+    }
+
+    .section h2 {
+      font-size: 1.25rem;
+      color: #2c3e50;
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid #ecf0f1;
+    }
+
+    /* Facts section */
+    .fact-container {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    #fact-text {
+      flex: 1;
+      font-size: 1.05rem;
+      color: #555;
+      font-style: italic;
+    }
+
+    #new-fact-btn {
+      padding: 0.6rem 1.2rem;
+      background: linear-gradient(135deg, #3498db, #2980b9);
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+
+    #new-fact-btn:hover {
+      opacity: 0.9;
+      transform: scale(1.02);
+    }
+
+    #new-fact-btn:disabled {
+      background: #95a5a6;
+      cursor: not-allowed;
+    }
+
+    /* Groups section */
+    #groups-list {
+      list-style: none;
+    }
+
+    .group-item {
+      margin-bottom: 0.5rem;
+    }
+
+    .group-header {
+      display: block;
+      width: 100%;
+      padding: 0.7rem 1rem;
+      background: linear-gradient(135deg, #fdfefe, #f4f6f7);
+      border: 1px solid #d5dbdb;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-align: left;
+      transition: background 0.2s, border-color 0.2s, transform 0.1s;
+    }
+
+    .group-header:hover {
+      background: linear-gradient(135deg, #eaf2f8, #d6eaf8);
+      border-color: #e67e22;
+      transform: translateX(3px);
+    }
+
+    .group-header.active {
+      background: linear-gradient(135deg, #e67e22, #d35400);
+      border-color: #e67e22;
+      color: #fff;
+      border-radius: 5px 5px 0 0;
+    }
+
+    .group-breeds {
+      display: none;
+      list-style: none;
+      border: 1px solid #f0c27b;
+      border-top: none;
+      border-radius: 0 0 5px 5px;
+      padding: 0.5rem;
+      background: #fef9f3;
+    }
+
+    .group-breeds.open {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-auto-flow: row;
+      gap: 0.4rem 1rem;
+    }
+
+    .group-breeds li {
+      padding: 0.5rem 0.8rem;
+      background: #fff;
+      border: 1px solid #e0e4e8;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .group-breeds li:hover {
+      background: #e67e22;
+      border-color: #e67e22;
+      color: #fff;
+    }
+
+    /* Breeds section */
+    #breeds-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: repeat(10, auto);
+      grid-auto-flow: column;
+      gap: 0.5rem 1.5rem;
+    }
+
+    #breeds-list li {
+      padding: 0.6rem 1rem;
+      background: linear-gradient(135deg, #fdfefe, #eafaf1);
+      border: 1px solid #d5f5e3;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 0.92rem;
+      transition: background 0.2s, border-color 0.2s, transform 0.1s;
+    }
+
+    #breeds-list li:hover {
+      background: #27ae60;
+      border-color: #27ae60;
+      color: #fff;
+      transform: translateY(-2px);
+      box-shadow: 0 3px 8px rgba(39, 174, 96, 0.2);
+    }
+
+    /* Pagination */
+    .pagination {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 1.25rem;
+    }
+
+    .pagination button {
+      padding: 0.5rem 1rem;
+      background: linear-gradient(135deg, #27ae60, #1e8449);
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: opacity 0.2s;
+    }
+
+    .pagination button:hover {
+      opacity: 0.9;
+    }
+
+    .pagination button:disabled {
+      background: #bdc3c7;
+      cursor: not-allowed;
+    }
+
+    .pagination span {
+      font-size: 0.9rem;
+      color: #555;
+    }
+
+    /* Breed detail */
+    #breed-detail {
+      display: none;
+      background: linear-gradient(135deg, #fef9e7, #fdebd0);
+      border: 1px solid #f5cba7;
+      border-radius: 6px;
+      padding: 1.25rem 1.5rem;
+      margin-top: 1.25rem;
+    }
+
+    #breed-detail h3 {
+      margin-bottom: 0.6rem;
+      color: #6e2c00;
+      font-size: 1.1rem;
+    }
+
+    #breed-detail p {
+      margin-bottom: 0.4rem;
+      font-size: 0.93rem;
+      color: #444;
+    }
+
+    .error {
+      color: #e74c3c;
+      font-weight: 600;
+    }
+
+    .loading {
+      color: #95a5a6;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Dog Breeds Explorer</h1>
+    <p>Browse breeds, discover facts, and explore dog groups</p>
+  </header>
+
+  <div class="container">
+    <!-- Dog Facts Section -->
+    <div class="section">
+      <h2>Random Dog Fact</h2>
+      <div class="fact-container">
+        <p id="fact-text" class="loading">Loading a fact...</p>
+        <button id="new-fact-btn" type="button">New Fact</button>
+      </div>
+    </div>
+
+    <!-- Groups Section (above breeds) -->
+    <div class="section">
+      <h2>Dog Groups</h2>
+      <p style="font-size: 0.9rem; color: #777; margin-bottom: 1rem;">Click a group to see the breeds in it</p>
+      <ul id="groups-list">
+        <li class="loading">Loading groups...</li>
+      </ul>
+      <div id="breed-detail"></div>
+    </div>
+
+    <!-- All Breeds Section -->
+    <div class="section">
+      <h2>All Breeds</h2>
+      <ul id="breeds-list">
+        <li class="loading">Loading breeds...</li>
+      </ul>
+      <div class="pagination">
+        <button id="prev-btn" type="button" disabled>Previous</button>
+        <span id="page-info">Page 1</span>
+        <button id="next-btn" type="button" disabled>Next</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

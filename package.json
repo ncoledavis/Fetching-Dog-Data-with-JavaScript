@@ -1,0 +1,12 @@
+{
+  "name": "dog-breeds-explorer",
+  "version": "1.0.0",
+  "description": "A local Node.js server to explore dog breeds, facts, and groups from the Dog API",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "4.21.2"
+  }
+}
